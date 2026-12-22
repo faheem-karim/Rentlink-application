@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rentlink-config
+  namespace: rentlink
+data:
+  NODE_ENV: production
+  PORT: "5000"
+  MONGODB_URI: mongodb://mongodb:27017
+  MONGODB_DB_NAME: rentlink
+  JWT_EXPIRES_IN: 7d
+  CORS_ORIGIN: "http://localhost:8081,http://127.0.0.1:8081"

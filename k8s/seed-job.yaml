@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rentlink-seed
+  namespace: rentlink
+  labels:
+    app.kubernetes.io/name: rentlink-seed
+    app.kubernetes.io/part-of: rentlink
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rentlink-seed
+        app.kubernetes.io/part-of: rentlink
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: seed
+          image: rentlink-faheem-karim-backend:local
+          imagePullPolicy: IfNotPresent
+          command:
+            - node
+            - src/db/seed.js
+          envFrom:
+            - configMapRef:
+                name: rentlink-config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
